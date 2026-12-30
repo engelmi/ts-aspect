@@ -56,7 +56,7 @@ describe('UseAspect', () => {
     it('should instantiate a new object of the aspect class passed as parameter', () => {
         let executeHasBeenCalled = false;
         class SomeAspect implements Aspect {
-            execute(ctx: AspectContext) {
+            execute(_: AspectContext) {
                 executeHasBeenCalled = true;
             }
         }
@@ -85,7 +85,7 @@ describe('UseAspect', () => {
 
     describe('for async functions', () => {
         const aspect = mock<Aspect>();
-        aspect.execute.mockImplementation((ctx: AspectContext) => {
+        aspect.execute.mockImplementation((_: AspectContext) => {
             return 42;
         });
 

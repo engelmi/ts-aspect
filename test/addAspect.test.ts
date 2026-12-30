@@ -161,7 +161,7 @@ describe('addAspect', () => {
         }
 
         const aspect = mock<Aspect>();
-        aspect.execute.mockImplementation((ctx: AspectContext) => {
+        aspect.execute.mockImplementation((_: AspectContext) => {
             return 42;
         });
 
